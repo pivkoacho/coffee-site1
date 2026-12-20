@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Утро в Зёрнах — кофейня</title>
+  <style>
+    :root { --bg: #f6f2ec; --ink: #221b18; --accent: #5c2824; --card: #fff; }
+    body { margin: 0; font-family: Arial, sans-serif; background: var(--bg); color: var(--ink); }
+    header { background: var(--accent); color: #fff; padding: 28px 20px; text-align: center; }
+    nav { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; padding: 12px; background: #e9e1d6; }
+    nav a { color: var(--ink); text-decoration: none; font-weight: bold; }
+    main { max-width: 920px; margin: 0 auto; padding: 24px 16px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
+    .card { background: var(--card); border-radius: 10px; padding: 14px; border: 1px solid #dfd5c8; }
+    .price { color: var(--accent); font-weight: bold; }
+    .box { background: #221b18; color: #f6f2ec; border-radius: 12px; padding: 20px; margin-top: 28px; }
+    .box a { color: #f2c9a0; }
+    .btn { display: inline-block; margin-top: 10px; padding: 10px 16px; background: var(--accent); color: #fff; border-radius: 8px; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Утро в Зёрнах</h1>
+    <p>Кофе, десерты, контакты и предзаказ ко времени</p>
+  </header>
+  <nav>
+    <a href="#coffee">Кофе</a>
+    <a href="#desserts">Десерты</a>
+    <a href="#order">Заказ и контакты</a>
+  </nav>
+  <main>
+    <h2 id="coffee">Кофе</h2>
+    <div class="grid">
+      <div class="card"><b>Эспрессо</b> (35 мл) — <span class="price">160 руб.</span><p>Плотный шот с нотами тёмного шоколада.</p></div>
+      <div class="card"><b>Американо</b> (200 мл) — <span class="price">180 руб.</span><p>Классический чёрный кофе.</p></div>
+      <div class="card"><b>Капучино</b> (250 мл) — <span class="price">240 руб.</span><p>Эспрессо и плотная молочная пена.</p></div>
+      <div class="card"><b>Латте ванильный</b> (300 мл) — <span class="price">270 руб.</span><p>Мягкий молочный напиток с ванилью.</p></div>
+      <div class="card"><b>Раф цитрусовый</b> (300 мл) — <span class="price">310 руб.</span><p>Сливочный кофе с цедрой апельсина.</p></div>
+      <div class="card"><b>Флэт уайт</b> (200 мл) — <span class="price">260 руб.</span><p>Двойной ристретто и тонкая пена.</p></div>
+    </div>
+
+    <h2 id="desserts" style="margin-top:24px;">Десерты</h2>
+    <div class="grid">
+      <div class="card"><b>Тирамису</b> (140 г) — <span class="price">340 руб.</span><p>Маскарпоне, савояры и какао.</p></div>
+      <div class="card"><b>Чизкейк Сан-Себастьян</b> (150 г) — <span class="price">360 руб.</span><p>Карамелизованная корочка.</p></div>
+      <div class="card"><b>Круассан миндальный</b> (110 г) — <span class="price">230 руб.</span><p>Слоёное тесто с миндалём.</p></div>
+      <div class="card"><b>Медовик</b> (145 г) — <span class="price">290 руб.</span><p>Медовые коржи со сметанным кремом.</p></div>
+      <div class="card"><b>Тарталетка с ягодами</b> (120 г) — <span class="price">310 руб.</span><p>Песочная основа и ягоды.</p></div>
+      <div class="card"><b>Шоколадный фондан</b> (130 г) — <span class="price">350 руб.</span><p>Временно нет в наличии.</p></div>
+    </div>
+
+    <section id="order" class="box">
+      <h2>Заказ и контакты</h2>
+      <p>Адрес: г. Самара, ул. Ленинградская, д. 25 (2 мин от пешеходной улицы)</p>
+      <p>Режим работы: ежедневно с 08:00 до 22:00</p>
+      <p>Телефон: +7 (846) 555-01-25</p>
+      <p>Самовывоз без очереди — напишите номер позиции в Telegram-бот или позвоните бариста.</p>
+      <a class="btn" href="#coffee">Вернуться к меню</a>
+    </section>
+  </main>
+</body>
+</html>
