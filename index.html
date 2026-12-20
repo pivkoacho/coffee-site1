@@ -1,63 +1,819 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ru">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Утро в Зёрнах — кофейня</title>
+  <title>Утро в Зёрнах — кофейня в Самаре</title>
+  <meta name="description" content="Уютная кофейня «Утро в Зёрнах» в Самаре. Авторский кофе, домашние десерты, самовывоз и предзаказ.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
-    :root { --bg: #f6f2ec; --ink: #221b18; --accent: #5c2824; --card: #fff; }
-    body { margin: 0; font-family: Arial, sans-serif; background: var(--bg); color: var(--ink); }
-    header { background: var(--accent); color: #fff; padding: 28px 20px; text-align: center; }
-    nav { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; padding: 12px; background: #e9e1d6; }
-    nav a { color: var(--ink); text-decoration: none; font-weight: bold; }
-    main { max-width: 920px; margin: 0 auto; padding: 24px 16px; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
-    .card { background: var(--card); border-radius: 10px; padding: 14px; border: 1px solid #dfd5c8; }
-    .price { color: var(--accent); font-weight: bold; }
-    .box { background: #221b18; color: #f6f2ec; border-radius: 12px; padding: 20px; margin-top: 28px; }
-    .box a { color: #f2c9a0; }
-    .btn { display: inline-block; margin-top: 10px; padding: 10px 16px; background: var(--accent); color: #fff; border-radius: 8px; text-decoration: none; }
+    :root {
+      --bg: #f7f1e9;
+      --bg-soft: #efe6da;
+      --card: #fffdf9;
+      --ink: #2a211c;
+      --muted: #6b5b52;
+      --accent: #6b3a2e;
+      --accent-dark: #4e2a21;
+      --gold: #c9a27a;
+      --line: #e4d7c8;
+      --ok: #2f6b4f;
+      --warn: #9a5b2f;
+      --shadow: 0 12px 30px rgba(42, 33, 28, 0.08);
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Source Sans 3", system-ui, sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at top left, rgba(201, 162, 122, 0.18), transparent 35%),
+        radial-gradient(circle at top right, rgba(107, 58, 46, 0.08), transparent 30%),
+        var(--bg);
+      line-height: 1.55;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+
+    .container {
+      width: min(1120px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    /* Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(12px);
+      background: rgba(247, 241, 233, 0.88);
+      border-bottom: 1px solid rgba(228, 215, 200, 0.8);
+    }
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 72px;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: "Playfair Display", serif;
+      font-weight: 700;
+      font-size: 1.15rem;
+      letter-spacing: 0.02em;
+    }
+    .logo-mark {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: linear-gradient(145deg, var(--accent), var(--accent-dark));
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 1.1rem;
+      box-shadow: var(--shadow);
+    }
+    .nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 14px;
+      justify-content: flex-end;
+    }
+    .nav a {
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 0.95rem;
+      padding: 8px 10px;
+      border-radius: 999px;
+      transition: 0.2s ease;
+    }
+    .nav a:hover {
+      color: var(--accent);
+      background: rgba(107, 58, 46, 0.08);
+    }
+    .nav a.cta {
+      background: var(--accent);
+      color: #fff;
+    }
+    .nav a.cta:hover {
+      background: var(--accent-dark);
+      color: #fff;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 48px 0 24px;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 28px;
+      align-items: center;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(107, 58, 46, 0.08);
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 0.86rem;
+      margin-bottom: 16px;
+    }
+    h1, h2, h3 {
+      font-family: "Playfair Display", serif;
+      line-height: 1.15;
+      margin: 0 0 14px;
+    }
+    h1 { font-size: clamp(2.2rem, 4vw, 3.4rem); }
+    h2 { font-size: clamp(1.7rem, 3vw, 2.3rem); }
+    h3 { font-size: 1.2rem; }
+    .lead {
+      font-size: 1.08rem;
+      color: var(--muted);
+      max-width: 52ch;
+      margin-bottom: 22px;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 20px;
+      border-radius: 999px;
+      font-weight: 700;
+      border: 1px solid transparent;
+      transition: 0.2s ease;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      box-shadow: var(--shadow);
+    }
+    .btn-primary:hover { background: var(--accent-dark); }
+    .btn-secondary {
+      background: transparent;
+      border-color: var(--line);
+      color: var(--ink);
+    }
+    .btn-secondary:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    .meta-row span {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .hero-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+    .hero-card img {
+      width: 100%;
+      height: 340px;
+      object-fit: cover;
+      background: var(--bg-soft);
+    }
+    .hero-card-body {
+      padding: 18px 20px 22px;
+    }
+    .hero-card-body p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    /* Sections */
+    section { padding: 42px 0; }
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+    .section-head p {
+      margin: 0;
+      color: var(--muted);
+      max-width: 42ch;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 16px;
+    }
+    .info-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+    .info-card .icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      background: rgba(107, 58, 46, 0.1);
+      margin-bottom: 14px;
+      font-size: 1.2rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+    .product {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .product:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 36px rgba(42, 33, 28, 0.12);
+    }
+    .product-photo {
+      aspect-ratio: 4 / 3;
+      background: var(--bg-soft);
+      overflow: hidden;
+    }
+    .product-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .product-body {
+      padding: 16px 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+    .product-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      align-items: start;
+    }
+    .price {
+      color: var(--accent);
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      width: fit-content;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: rgba(47, 107, 79, 0.1);
+      color: var(--ok);
+    }
+    .tag.out {
+      background: rgba(154, 91, 47, 0.12);
+      color: var(--warn);
+    }
+    .desc {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin: 0;
+      flex: 1;
+    }
+    .portion {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .split {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 22px;
+      align-items: stretch;
+    }
+    .map-card, .contact-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+    .map-card img {
+      width: 100%;
+      height: 320px;
+      object-fit: cover;
+      background: #1c1917;
+    }
+    .map-body, .contact-body {
+      padding: 20px;
+    }
+    .contact-list {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 18px;
+    }
+    .contact-list li {
+      display: flex;
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .contact-list li:last-child { border-bottom: 0; }
+    .contact-list strong {
+      display: block;
+      margin-bottom: 2px;
+    }
+    .contact-list span { color: var(--muted); }
+
+    .order-box {
+      margin-top: 18px;
+      padding: 18px;
+      border-radius: 18px;
+      background: linear-gradient(145deg, var(--accent), var(--accent-dark));
+      color: #fff;
+    }
+    .order-box p { margin: 0 0 14px; opacity: 0.95; }
+    .order-box .btn {
+      background: #fff;
+      color: var(--accent-dark);
+    }
+    .order-box .btn:hover {
+      background: var(--bg);
+    }
+
+    footer {
+      padding: 28px 0 40px;
+      color: var(--muted);
+      border-top: 1px solid var(--line);
+      margin-top: 20px;
+    }
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid,
+      .split,
+      .about-grid,
+      .grid {
+        grid-template-columns: 1fr 1fr;
+      }
+      .nav { display: none; }
+      .mobile-nav {
+        display: flex;
+        gap: 8px;
+        overflow-x: auto;
+        padding: 0 0 12px;
+      }
+      .mobile-nav a {
+        white-space: nowrap;
+        padding: 8px 12px;
+        border-radius: 999px;
+        background: rgba(107, 58, 46, 0.08);
+        color: var(--accent);
+        font-weight: 700;
+        font-size: 0.9rem;
+      }
+    }
+    @media (max-width: 640px) {
+      .hero-grid,
+      .split,
+      .about-grid,
+      .grid {
+        grid-template-columns: 1fr;
+      }
+      .hero-card img { height: 260px; }
+      .section-head { flex-direction: column; align-items: start; }
+    }
+    @media (min-width: 901px) {
+      .mobile-nav { display: none; }
+    }
   </style>
 </head>
 <body>
-  <header>
-    <h1>Утро в Зёрнах</h1>
-    <p>Кофе, десерты, контакты и предзаказ ко времени</p>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="logo" href="#top">
+        <span class="logo-mark">☕</span>
+        <span>Утро в Зёрнах</span>
+      </a>
+      <nav class="nav">
+        <a href="#about">О кофейне</a>
+        <a href="#coffee">Кофе</a>
+        <a href="#desserts">Десерты</a>
+        <a href="#location">Как добраться</a>
+        <a class="cta" href="#contacts">Контакты и заказ</a>
+      </nav>
+    </div>
+    <div class="container mobile-nav">
+      <a href="#about">О кофейне</a>
+      <a href="#coffee">Кофе</a>
+      <a href="#desserts">Десерты</a>
+      <a href="#location">Как добраться</a>
+      <a href="#contacts">Контакты</a>
+    </div>
   </header>
-  <nav>
-    <a href="#coffee">Кофе</a>
-    <a href="#desserts">Десерты</a>
-    <a href="#order">Заказ и контакты</a>
-  </nav>
-  <main>
-    <h2 id="coffee">Кофе</h2>
-    <div class="grid">
-      <div class="card"><b>Эспрессо</b> (35 мл) — <span class="price">160 руб.</span><p>Плотный шот с нотами тёмного шоколада.</p></div>
-      <div class="card"><b>Американо</b> (200 мл) — <span class="price">180 руб.</span><p>Классический чёрный кофе.</p></div>
-      <div class="card"><b>Капучино</b> (250 мл) — <span class="price">240 руб.</span><p>Эспрессо и плотная молочная пена.</p></div>
-      <div class="card"><b>Латте ванильный</b> (300 мл) — <span class="price">270 руб.</span><p>Мягкий молочный напиток с ванилью.</p></div>
-      <div class="card"><b>Раф цитрусовый</b> (300 мл) — <span class="price">310 руб.</span><p>Сливочный кофе с цедрой апельсина.</p></div>
-      <div class="card"><b>Флэт уайт</b> (200 мл) — <span class="price">260 руб.</span><p>Двойной ристретто и тонкая пена.</p></div>
-    </div>
 
-    <h2 id="desserts" style="margin-top:24px;">Десерты</h2>
-    <div class="grid">
-      <div class="card"><b>Тирамису</b> (140 г) — <span class="price">340 руб.</span><p>Маскарпоне, савояры и какао.</p></div>
-      <div class="card"><b>Чизкейк Сан-Себастьян</b> (150 г) — <span class="price">360 руб.</span><p>Карамелизованная корочка.</p></div>
-      <div class="card"><b>Круассан миндальный</b> (110 г) — <span class="price">230 руб.</span><p>Слоёное тесто с миндалём.</p></div>
-      <div class="card"><b>Медовик</b> (145 г) — <span class="price">290 руб.</span><p>Медовые коржи со сметанным кремом.</p></div>
-      <div class="card"><b>Тарталетка с ягодами</b> (120 г) — <span class="price">310 руб.</span><p>Песочная основа и ягоды.</p></div>
-      <div class="card"><b>Шоколадный фондан</b> (130 г) — <span class="price">350 руб.</span><p>Временно нет в наличии.</p></div>
-    </div>
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">Самара · Ленинградская, 25</div>
+          <h1>Кофейня «Утро в Зёрнах»</h1>
+          <p class="lead">
+            Свежая обжарка, авторские напитки и домашние десерты.
+            Выбирайте позиции на сайте и оформляйте самовывоз через Telegram-бот или по телефону.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#coffee">Смотреть меню</a>
+            <a class="btn btn-secondary" href="#contacts">Заказать / связаться</a>
+          </div>
+          <div class="meta-row">
+            <span>⏰ 08:00–22:00 ежедневно</span>
+            <span>📍 2 мин от пешеходной улицы</span>
+            <span>📞 +7 (846) 555-01-25</span>
+          </div>
+        </div>
+        <div class="hero-card">
+          <img src="./image/cafe.png" alt="Интерьер кофейни Утро в Зёрнах">
+          <div class="hero-card-body">
+            <h3>Уютное пространство для работы и встреч</h3>
+            <p>Тёплый свет, свежий кофе и десерты собственного приготовления.</p>
+          </div>
+        </div>
+      </div>
+    </section>
 
-    <section id="order" class="box">
-      <h2>Заказ и контакты</h2>
-      <p>Адрес: г. Самара, ул. Ленинградская, д. 25 (2 мин от пешеходной улицы)</p>
-      <p>Режим работы: ежедневно с 08:00 до 22:00</p>
-      <p>Телефон: +7 (846) 555-01-25</p>
-      <p>Самовывоз без очереди — напишите номер позиции в Telegram-бот или позвоните бариста.</p>
-      <a class="btn" href="#coffee">Вернуться к меню</a>
+    <!-- ABOUT -->
+    <section id="about">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>О кофейне</h2>
+            <p>Небольшая городская кофейня со своим характером и вниманием к деталям.</p>
+          </div>
+        </div>
+        <div class="about-grid">
+          <article class="info-card">
+            <div class="icon">☕</div>
+            <h3>Свежая обжарка</h3>
+            <p class="desc">Готовим напитки на зерне с понятным вкусом: от плотного эспрессо до мягких молочных классик.</p>
+          </article>
+          <article class="info-card">
+            <div class="icon">🍰</div>
+            <h3>Домашние десерты</h3>
+            <p class="desc">Тирамису, чизкейк, медовик, тарталетки и выпечка — к кофе и на вынос.</p>
+          </article>
+          <article class="info-card">
+            <div class="icon">⚡️</div>
+            <h3>Быстрый самовывоз</h3>
+            <p class="desc">Напишите номер позиции в Telegram-бот или позвоните бариста — соберём заказ ко времени.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- COFFEE -->
+    <section id="coffee">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Кофе</h2>
+            <p>6 позиций: от классического эспрессо до авторских молочных напитков.</p>
+          </div>
+        </div>
+        <div class="grid">
+          <article class="product">
+            <div class="product-photo"><img src="./image/item_01.png" alt="Эспрессо"></div>
+            <div class="product-body">
+              <div class="product-top">
+                <h3>Эспрессо</h3>
+                <div class="price">160 ₽</div>
+              </div>
+              <div class="portion">35 мл</div>
+              <span class="tag">В наличии</span>
+              <p class="desc">Плотный шот из смеси арабики с нотами тёмного шоколада.</p>
+            </div>
+          </article>
+
+          <article class="product">
+            <div class="product-photo"><img src="./image/item_02.png" alt="Американо"></div>
+            <div class="product-body">
+              <div class="product-top">
+                <h3>Американо</h3>
+                <div class="price">180 ₽</div>
+              </div>
+              <div class="portion">200 мл</div>
+              <span class="tag">В наличии</span>
+              <p class="desc">Классический чёрный кофе с мягкой горчинкой.</p>
+            </div>
+          </article>
+
+          <article class="product">
+            <div class="product-photo"><img src="./image/item_03.png" alt="Капучино"></div>
+            <div class="product-body">
+              <div class="product-top">
+                <h3>Капучино</h3>
+                <div class="price">240 ₽</div>
+              </div>
+              <div class="portion">250 мл</div>
+              <span class="tag">В наличии</span>
+              <p class="desc">Эспрессо с мелкодисперсной молочной пеной.</p>
+            </div>
+          </article>
+
+          <article class="product">
+            <div class="product-photo"><img src="./image/item_04.png" alt="Латте ванильный"></div>
+            <div class="product-body">
+              <div class="product-top">
+                <h3>Латте ванильный</h3>
+                <div class="price">270 ₽</div>
+              </div>
+              <div class="portion">300 мл</div>
+              <span class="tag">В наличии</span>
+              <p class="desc">Нежный молочный напиток с натуральным сиропом ванили.</p>
+            </div>
+          </article>
+
+          <article class="product">
+            <div class="product-photo"><img src="./image/item_05.png" alt="Раф цитрусовый"></div>
+            <div class="product-body">
+              <div class="product-top">
+                <h3>Раф цитрусовый</h3>
+                <div class="price">310 ₽</div>
+              </div>
+              <div class="portion">300 мл</div>
+              <span class="tag">В наличии</span>
+              <p class="desc">Сливочный кофе с цедрой апельсина и тростниковым сахаром.</p>
+            </div>
+          </article>
+
+          <article class="product">
+            <div class="product-photo"><img src="./image/item_06.png" alt="Флэт уайт"></div>
+            <div class="product-body">
+              <div class="product-top">
+                <h3>Флэт уайт</h3>
+                <div class="price">260 ₽</div>
+              </div>
+              <div class="portion">200 мл</div>
+              <span class="tag">В наличии</span>
+              <p class="desc">Двойной ристретто с тонким слоем бархатистого молока.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- DESSERTS -->
+    <section id="desserts">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Десерты</h2>
+            <p>6 позиций: классика и сезонные вкусы к чашке кофе.</p>
+          </div>
+        </div>
+        <div class="grid">
+          <article class="product">
+            <div class="product-photo"><img src="./image/item_07.png" alt="Тирамису"></div>
+            <div class="product-body">
+              <div class="product-top">
+                <h3>Тирамису</h3>
+                <div class="price">340 ₽</div>
+              </div>
+              <div class="portion">140 г</div>
+              <span class="tag">В наличии</span>
+              <p class="desc">Савояры, пропитанные эспрессо, крем маскарпоне и какао.</p>
+            </div>
+          </article>
+
+          <article class="product">
+            <div class="product-photo"><img src="./image/item_08.png" alt="Чизкейк Сан-Себастьян"></div>
+            <div class="product-body">
+              <div class="product-top">
+                <h3>Чизкейк Сан-Себастьян</h3>
+                <div class="price">360 ₽</div>
+              </div>
+              <div class="portion">150 г</div>
+              <span class="tag">В наличии</span>
+              <p class="desc">Карамелизованная корочка и кремовая середина.</p>
+            </div>
+          </article>
+
+          <article class="product">
+            <div class="product-photo"><img src="./image/item_09.png" alt="Круассан миндальный"></div>
+            <div class="product-body">
+              <div class="product-top">
+                <h3>Круассан миндальный</h3>
+                <div class="price">230 ₽</div>
+              </div>
+              <div class="portion">110 г</div>
+              <span class="tag">В наличии</span>
+              <p class="desc">Слоёное тесто с миндальным франжипаном и лепестками.</p>
+            </div>
+          </article>
+
+          <article class="product">
+            <div class="product-photo"><img src="./image/item_10.png" alt="Медовик"></div>
+            <div class="product-body">
+              <div class="product-top">
+                <h3>Медовик</h3>
+                <div class="price">290 ₽</div>
+              </div>
+              <div class="portion">145 г</div>
+              <span class="tag">В наличии</span>
+              <p class="desc">Тонкие медовые коржи со сметанным кремом.</p>
+            </div>
+          </article>
+
+          <article class="product">
+            <div class="product-photo"><img src="./image/item_11.png" alt="Тарталетка с ягодами"></div>
+            <div class="product-body">
+              <div class="product-top">
+                <h3>Тарталетка с ягодами</h3>
+                <div class="price">310 ₽</div>
+              </div>
+              <div class="portion">120 г</div>
+              <span class="tag">В наличии</span>
+              <p class="desc">Песочная основа, заварной крем, малина и голубика.</p>
+            </div>
+          </article>
+
+          <article class="product">
+            <div class="product-photo"><img src="./image/item_12.png" alt="Шоколадный фондан"></div>
+            <div class="product-body">
+              <div class="product-top">
+                <h3>Шоколадный фондан</h3>
+                <div class="price">350 ₽</div>
+              </div>
+              <div class="portion">130 г</div>
+              <span class="tag out">Временно нет</span>
+              <p class="desc">Тёплый бисквит с жидким центром (временно нет в наличии).</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- LOCATION -->
+    <section id="location">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Как добраться</h2>
+            <p>Мы в центре Самары — удобно зайти по пути или забрать заказ навынос.</p>
+          </div>
+        </div>
+        <div class="split">
+          <div class="map-card">
+            <img src="./image/map.jpg" alt="Схема проезда к кофейне Утро в Зёрнах">
+            <div class="map-body">
+              <h3>Условная схема проезда</h3>
+              <p class="desc">
+                г. Самара, ул. Ленинградская, д. 25<br>
+                Ориентир: 2 минуты пешком от главного входа на пешеходную улицу
+              </p>
+              <div class="hero-actions" style="margin-top:14px; margin-bottom:0;">
+                <a class="btn btn-primary" href="https://yandex.ru/maps/?pt=50.1008,53.1959&z=17&l=map" target="_blank" rel="noopener">Яндекс.Карты</a>
+                <a class="btn btn-secondary" href="https://2gis.ru/samara/geo/50.1008,53.1959" target="_blank" rel="noopener">2ГИС</a>
+              </div>
+            </div>
+          </div>
+          <div class="contact-card">
+            <div class="contact-body">
+              <h3>Режим и ориентиры</h3>
+              <ul class="contact-list">
+                <li>
+                  <div>
+                    <strong>Адрес</strong>
+                    <span>ул. Ленинградская, д. 25, Самара</span>
+                  </div>
+                </li>
+                <li>
+                  <div>
+                    <strong>Часы работы</strong>
+                    <span>Ежедневно с 08:00 до 22:00</span>
+                  </div>
+                </li>
+                <li>
+                  <div>
+                    <strong>Как найти</strong>
+                    <span>2 минуты от пешеходной улицы, вход со стороны тротуара</span>
+                  </div>
+                </li>
+              </ul>
+              <p class="desc">Можно зайти в зал или забрать заказ без ожидания у стойки.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACTS / ORDER -->
+    <section id="contacts">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Контакты и заказ</h2>
+            <p>Свяжитесь с нами удобным способом или оформите самовывоз через бота.</p>
+          </div>
+        </div>
+        <div class="split">
+          <div class="contact-card">
+            <div class="contact-body">
+              <h3>Связь с кофейней</h3>
+              <ul class="contact-list">
+                <li>
+                  <div>
+                    <strong>Телефон</strong>
+                    <span><a href="tel:+78465550125">+7 (846) 555-01-25</a></span>
+                  </div>
+                </li>
+                <li>
+                  <div>
+                    <strong>Адрес</strong>
+                    <span>г. Самара, ул. Ленинградская, д. 25</span>
+                  </div>
+                </li>
+                <li>
+                  <div>
+                    <strong>Режим работы</strong>
+                    <span>Ежедневно 08:00–22:00</span>
+                  </div>
+                </li>
+              </ul>
+              <div class="hero-actions" style="margin-bottom:0;">
+                <a class="btn btn-primary" href="https://vk.com/example_coffee" target="_blank" rel="noopener">Соцсети</a>
+                <a class="btn btn-secondary" href="#coffee">Вернуться к меню</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="contact-card">
+            <div class="contact-body">
+              <h3>Как заказать</h3>
+              <p class="desc">
+                1. Выберите позицию в разделах «Кофе» или «Десерты».<br>
+                2. Напишите номер позиции в Telegram-бот или позвоните бариста.<br>
+                3. Заберите заказ в удобное время без очереди.
+              </p>
+              <div class="order-box">
+                <p>Самовывоз и предзаказ ко времени — быстро и без ожидания у стойки.</p>
+                <a class="btn" href="https://t.me/" target="_blank" rel="noopener">Открыть Telegram-бот</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
   </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>© 2026 Кофейня «Утро в Зёрнах»</div>
+      <div>Самара · Ленинградская, 25 · +7 (846) 555-01-25</div>
+    </div>
+  </footer>
 </body>
 </html>
